@@ -447,7 +447,10 @@ def api_otp_send():
         print(f"[otp] send failed: {exc}", flush=True)
         return jsonify(
             error="email-failed",
-            message="The server could not send the email. Check the server console for the reason.",
+            message=(
+                "The server could not send the email. Sign in with your password, "
+                "or add a Resend/Brevo API key for password reset by email."
+            ),
         ), 502
 
     with _lock:
