@@ -109,7 +109,13 @@ def valid_email(value):
 
 ADMIN_EMAIL = str(os.environ.get("ADMIN_EMAIL", "pavankumarcollage@gmail.com")).strip().lower()
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
-DEFAULT_PASSWORD = os.environ.get("DEFAULT_PASSWORD", "Pavan@24")
+
+# The first password ever used. Always set DEFAULT_PASSWORD in the environment;
+# the fallback is random per start, so a public copy of this file reveals nothing.
+DEFAULT_PASSWORD = os.environ.get("DEFAULT_PASSWORD", "").strip()
+if not DEFAULT_PASSWORD:
+    DEFAULT_PASSWORD = secrets.token_urlsafe(18)
+    print(f"[auth] DEFAULT_PASSWORD not set - generated {DEFAULT_PASSWORD}", flush=True)
 
 HOST = os.environ.get("HOST", "127.0.0.1")
 PORT = int(os.environ.get("PORT", "8000"))
