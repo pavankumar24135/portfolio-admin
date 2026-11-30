@@ -1,6 +1,10 @@
 # Render Blueprint — deploys the portfolio admin backend 24/7.
-# The public site itself stays on GitHub Pages; this only hosts the editor,
-# the sign-in flow and the email OTP.
+# The public site itself stays on GitHub Pages; this only hosts the editor
+# and the sign-in flow.
+#
+# Note: Render blocks outbound SMTP (ports 25/465/587), so Gmail SMTP cannot be
+# used here. Password sign-in works without email. For "Forgot password", add a
+# free Resend or Brevo API key (they send over HTTPS).
 services:
   - type: web
     name: portfolio-admin
@@ -22,16 +26,11 @@ services:
         value: pavankumarcollage@gmail.com
       - key: DEFAULT_PASSWORD
         sync: false
-      - key: SMTP_HOST
-        value: smtp.gmail.com
-      - key: SMTP_PORT
-        value: "587"
-      - key: SMTP_USER
-        value: pavankumarcollage@gmail.com
-      - key: SMTP_FROM
-        value: pavankumarcollage@gmail.com
-      - key: SMTP_PASS
-        sync: false
+      # Optional: password reset by email (SMTP is blocked on Render).
+      # - key: RESEND_API_KEY
+      #   sync: false
+      # - key: BREVO_API_KEY
+      #   sync: false
       - key: GITHUB_REPO
         value: pavankumar24135/pavankumar24135.github.io
       - key: GITHUB_BRANCH

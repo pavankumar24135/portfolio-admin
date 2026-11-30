@@ -421,12 +421,15 @@ def api_otp_send():
     if not email_provider():
         print("\n" + "=" * 66)
         print("  EMAIL IS NOT CONFIGURED - no code was sent.")
-        print("  Add SMTP_USER + SMTP_PASS (Gmail App Password) to .env,")
-        print("  then restart server.py. See README.md.")
+        print("  Add SMTP_USER + SMTP_PASS (Gmail App Password) or an")
+        print("  RESEND_API_KEY / BREVO_API_KEY, then restart server.py.")
         print("=" * 66 + "\n", flush=True)
         return jsonify(
             error="email-not-configured",
-            message="Email delivery is not set up on the server yet. Add your email app password to .env and restart server.py.",
+            message=(
+                "Sending a code by email is not configured on this server. "
+                "Sign in with your password instead."
+            ),
         ), 503
 
     code = f"{secrets.randbelow(1_000_000):06d}"
