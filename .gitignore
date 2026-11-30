@@ -1,0 +1,6 @@
+﻿# secrets and runtime state
+.env
+config.env
+data/
+__pycache__/
+*.pyc

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin — Portfolio editor</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="admin.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23060a12'/><text x='50' y='68' font-size='40' font-family='monospace' font-weight='bold' fill='%23f472b6' text-anchor='middle'>VV</text></svg>" />
+</head>
+<body class="admin-body">
+
+<div class="bg" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="grid-lines"></div>
+</div>
+
+<!-- ============================ LOGIN ============================ -->
+<section class="auth-wrap" id="loginView">
+  <div class="auth-card">
+    <div class="auth-logo">VV</div>
+    <h1>Admin access</h1>
+    <p class="auth-sub">Sign in with your registered email address.</p>
+
+    <form id="loginForm" autocomplete="on">
+      <label class="fld">
+        <span>Email address</span>
+        <input id="loginEmail" type="email" inputmode="email" placeholder="you@example.com" autocomplete="username" required />
+      </label>
+      <label class="fld">
+        <span>Password</span>
+        <input id="loginPass" type="password" placeholder="Your password" autocomplete="current-password" required />
+      </label>
+
+      <p class="auth-err" id="loginErr" role="alert"></p>
+
+      <button class="btn-solid" type="submit" id="loginBtn">Sign in</button>
+    </form>
+
+    <button class="link-btn" id="forgotBtn" type="button">Forgot password?</button>
+
+    <p class="auth-note">
+      <strong>Server-verified.</strong> The password and the email code are checked by
+      <code>server.py</code>; the session lasts 60 minutes. The published site stays public, so
+      don't keep private files in this folder.
+    </p>
+  </div>
+</section>
+
+<!-- ========================= FORGOT PASSWORD ========================= -->
+<section class="auth-wrap" id="resetView" hidden>
+  <div class="auth-card">
+    <div class="auth-logo alt">VV</div>
+    <h1>Reset password</h1>
+
+    <!-- step 1: mobile -->
+    <div class="step" id="stepPhone">
+      <p class="auth-sub">Enter your registered email address to receive a verification code.</p>
+      <label class="fld">
+        <span>Email address</span>
+        <input id="resetEmail" type="email" inputmode="email" placeholder="you@example.com" autocomplete="username" />
+      </label>
+      <p class="auth-err" id="resetEmailErr" role="alert"></p>
+      <button class="btn-solid" id="sendOtpBtn" type="button">Send OTP</button>
+    </div>
+
+    <!-- step 2: otp -->
+    <div class="step" id="stepOtp" hidden>
+      <p class="auth-sub">Enter the 6-digit code we emailed you. It expires in 5 minutes.</p>
+      <label class="fld">
+        <span>Verification code</span>
+        <input id="otpInput" type="text" inputmode="numeric" maxlength="6" placeholder="______" class="otp-input" />
+      </label>
+
+      <p class="otp-sent">
+        Code sent to <strong id="otpTarget">your email</strong>
+      </p>
+
+      <p class="auth-err" id="otpErr" role="alert"></p>
+      <button class="btn-solid" id="verifyOtpBtn" type="button">Verify code</button>
+      <button class="link-btn" id="resendOtpBtn" type="button">Resend code</button>
+    </div>
+
+    <!-- step 3: new password -->
+    <div class="step" id="stepNewPass" hidden>
+      <p class="auth-sub">Choose a new password. Minimum 8 characters.</p>
+      <label class="fld">
+        <span>New password</span>
+        <input id="newPass" type="password" placeholder="New password" />
+      </label>
+      <label class="fld">
+        <span>Confirm password</span>
+        <input id="newPass2" type="password" placeholder="Repeat password" />
+      </label>
+      <p class="auth-err" id="newPassErr" role="alert"></p>
+      <button class="btn-solid" id="setPassBtn" type="button">Set new password</button>
+    </div>
+
+    <!-- step 4: done -->
+    <div class="step" id="stepDone" hidden>
+      <p class="auth-ok">Password updated. You can sign in now.</p>
+      <button class="btn-solid" id="backToLogin" type="button">Back to sign in</button>
+    </div>
+
+    <button class="link-btn" id="cancelReset" type="button">Cancel</button>
+  </div>
+</section>
+
+<!-- ========================= SERVER NOT RUNNING ========================= -->
+<section class="auth-wrap" id="offlineView" hidden>
+  <div class="auth-card">
+    <div class="auth-logo alt">VV</div>
+    <h1>Start the server</h1>
+    <p class="auth-sub">
+      Sign-in and email codes are handled by <code>server.py</code>, not by the browser.
+    </p>
+    <ol class="offline-steps">
+      <li>Open a terminal in this folder.</li>
+      <li>Run <code>python server.py</code>.</li>
+      <li>Open <a href="http://localhost:8000/admin.html">http://localhost:8000/admin.html</a>.</li>
+    </ol>
+    <button class="btn-solid" id="retryServer" type="button">Retry connection</button>
+  </div>
+</section>
+
+<!-- ============================ EDITOR ============================ -->
+<div id="appView" hidden>
+  <header class="adm-bar">
+    <div class="adm-brand">
+      <span class="adm-mark">VV</span>
+      <span>Portfolio admin</span>
+    </div>
+    <div class="adm-bar-actions">
+      <a class="btn-ghost-sm" href="index.html" target="_blank" rel="noopener">View site</a>
+      <button class="btn-ghost-sm" id="logoutBtn" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="adm-main">
+    <nav class="adm-nav" id="admNav" aria-label="Editor sections"></nav>
+    <section class="adm-panel" id="admPanel" aria-live="polite"></section>
+  </main>
+
+  <div class="adm-savebar">
+    <span class="save-state" id="saveState">No unsaved changes</span>
+    <div class="save-actions">
+      <button class="btn-ghost-sm" id="discardBtn" type="button">Discard</button>
+      <button class="btn-ghost-sm" id="previewBtn" type="button">Preview draft</button>
+      <button class="btn-solid sm" id="saveBtn" type="button">Save changes</button>
+      <button class="btn-ghost-sm" id="exportBtn" type="button">Download copy</button>
+    </div>
+  </div>
+</div>
+
+<script src="content.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

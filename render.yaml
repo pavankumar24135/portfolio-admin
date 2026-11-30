@@ -1,0 +1,40 @@
+# Render Blueprint — deploys the portfolio admin backend 24/7.
+# The public site itself stays on GitHub Pages; this only hosts the editor,
+# the sign-in flow and the email OTP.
+services:
+  - type: web
+    name: portfolio-admin
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: HOST
+        value: 0.0.0.0
+      - key: SESSION_MINUTES
+        value: "240"
+      - key: ADMIN_EMAIL
+        value: pavankumarcollage@gmail.com
+      - key: DEFAULT_PASSWORD
+        sync: false
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        value: pavankumarcollage@gmail.com
+      - key: SMTP_FROM
+        value: pavankumarcollage@gmail.com
+      - key: SMTP_PASS
+        sync: false
+      - key: GITHUB_REPO
+        value: pavankumar24135/pavankumar24135.github.io
+      - key: GITHUB_BRANCH
+        value: main
+      - key: GITHUB_TOKEN
+        sync: false
